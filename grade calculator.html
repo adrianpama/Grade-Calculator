@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade Calculator</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 40px; background: #f4f4f4; }
+  .container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+  input, button { padding: 8px; margin: 5px 0; width: 100%; border-radius: 4px; border: 1px solid #ccc; }
+  h2 { text-align: center; }
+  .result { margin-top: 15px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Weighted Grade Calculator</h2>
+  <input type="number" id="project" placeholder="Project (25%)">
+  <input type="number" id="quiz" placeholder="Quiz (15%)">
+  <input type="number" id="midterm" placeholder="Midterm (25%)">
+  <input type="number" id="finals" placeholder="Finals (25%)">
+  <input type="number" id="activities" placeholder="Activities (10%)">
+  <button onclick="calculateWeightedGrade()">Calculate Average</button>
+  <div class="result" id="result"></div>
+</div>
+<script>
+function calculateWeightedGrade() {
+    let project = parseFloat(document.getElementById('project').value);
+    let quiz = parseFloat(document.getElementById('quiz').value);
+    let midterm = parseFloat(document.getElementById('midterm').value);
+    let finals = parseFloat(document.getElementById('finals').value);
+    let activities = parseFloat(document.getElementById('activities').value);
+
+    if ([project, quiz, midterm, finals, activities].some(isNaN)) {
+        document.getElementById('result').innerText = 'Please enter all scores';
+        return;
+    }
+
+    let average = (project*0.25) + (quiz*0.15) + (midterm*0.25) + (finals*0.25) + (activities*0.10);
+    document.getElementById('result').innerText = 'Average: ' + average.toFixed(2);
+}
+</script>
+</body>
+</html>
